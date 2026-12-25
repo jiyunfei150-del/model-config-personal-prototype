@@ -263,7 +263,7 @@ function mcVendor(){
  (o?`<tr class="exp"><td colspan="5"><div class="hint" style="margin-bottom:8px">按型号名前缀从上往下匹配，取第一条；可选值的「显示名」给页面看，「发给厂商的值」原样放进请求参数</div>
  <div class="tw" style="margin:0"><table><thead><tr><th>型号匹配</th><th>请求参数</th><th>可选值（显示名 · 发给厂商的值）</th><th>操作</th></tr></thead><tbody>
  ${rules.map(([mt,pa,lv,d])=>`<tr><td class="mono">${mt}*</td><td class="mono">${pa}</td><td>${chips(lv,d)}</td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk">实测</button>　<button class="lk del">删除</button></td></tr>`).join("")}
- </tbody></table></div><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><button class="btn">+ 新增规则</button><span class="hint">保存前用这家的 Key 逐个值实测，厂商不认的值标红、不让保存；改完下一问即生效，新型号不用改代码</span></div></td></tr>`:"");}).join("")}
+ </tbody></table></div><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><button class="btn">+ 新增规则</button><span class="hint">新加的值先用这家的 Key 实测，厂商报错的标红提示；保存后下一问即生效，新型号不用改代码</span></div></td></tr>`:"");}).join("")}
  </tbody></table></div>`;
 }
 function mc(){
