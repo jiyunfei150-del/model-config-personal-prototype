@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型配置专项原型</title>
+<meta name="claude:search" content="问数平台后台的页面原型，按平台现有界面还原：左侧系统菜单、顶部页面标签栏。包含模型配置的框架与模式（每档思考等级与备用模型）、用户个人模型管理员视图、我的模型（个人厂商 Key 与模型）、智能问数页的个人模型与思考等级选择，下拉和抽屉可以点击试用。">
+<style>
+:root{color-scheme:light;--pri:#1b2a7a;--pri2:#3a4bb8;--ink:#303133;--txt:#606266;--sub:#909399;--ph:#c0c4cc;--line:#dcdfe6;--line2:#ebeef5;--bg:#f2f3f8;--sel:#eceefa;--ok:#2e8b57;--warn:#d97706}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--pri2);text-decoration:none}a:hover{color:var(--pri)}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+.strip{height:8px;background:var(--pri)}
+.shell{display:flex;min-height:calc(100vh - 8px)}
+.side{flex:0 0 236px;background:#fff;border-right:1px solid var(--line2);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
+.mg{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;color:var(--ink);font-size:15px;border-radius:6px;background:none;border:0;width:100%;text-align:left}
+.mg svg{flex:none}
+.mg .chev{margin-left:auto;color:var(--sub);transition:transform .2s}
+.mg[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mg.cur{color:var(--pri);font-weight:600}
+.sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px}
+.mi{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 46px;border-radius:6px;color:var(--txt);font-size:14px}
+.mi:hover{background:#f6f7fc;color:var(--ink)}
+.mi[aria-current=page]{background:var(--sel);color:var(--pri);font-weight:600;box-shadow:inset 3px 0 0 var(--pri)}
+.new{font-size:11px;line-height:16px;color:#fff;background:#e8590c;border-radius:8px;padding:0 6px;font-weight:400}
+.right{flex:1;display:flex;flex-direction:column}
+.tabsbar{display:flex;align-items:stretch;background:#fff;border-bottom:1px solid var(--line2);overflow-x:auto;padding-left:12px}
+.tabsbar a{display:flex;align-items:center;gap:8px;padding:0 22px;min-height:44px;white-space:nowrap;color:var(--txt);border-right:1px solid var(--line2);font-size:15px}
+.tabsbar a.on{color:var(--pri);background:var(--sel);font-weight:600}
+.tabsbar a.on::after{content:"×";color:var(--sub);font-weight:400;margin-left:4px}
+main{padding:18px;flex:1}
+.page{background:#fff;border-radius:6px;padding:22px 26px;min-height:calc(100vh - 110px)}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+.ph h1{margin:0 0 12px;font-size:21px;display:inline}
+.ph .ds{color:var(--sub);font-size:13px;margin-left:12px}
+.pt{display:flex;gap:36px;flex-wrap:wrap}
+.pt a{color:var(--txt);font-size:15px;padding-bottom:12px;border-bottom:3px solid transparent}
+.pt a.on{color:var(--pri);font-weight:600;border-color:var(--pri)}
+.sec{font-size:16px;font-weight:600;margin:20px 0 12px;display:flex;align-items:center;gap:10px}
+.hint{font-size:12px;color:var(--sub)}
+.sel{display:flex;align-items:center;gap:6px;width:100%;height:40px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--txt);font-size:14px;text-align:left;white-space:nowrap;overflow:hidden}
+.sel span{overflow:hidden;text-overflow:ellipsis;flex:1}
+.sel i{font-style:normal;font-size:12px;color:var(--sub);flex:none}
+.sel::after{content:"";flex:none;width:7px;height:7px;border:solid var(--ph);border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.sel.ph0{color:var(--ph)}
+.sel.on{border-color:var(--pri2)}
+.inp{width:100%;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:4px;font:inherit;color:var(--ink);background:#fff}
+.inp::placeholder{color:var(--ph)}
+.btn{height:40px;padding:0 18px;border-radius:4px;border:1px solid var(--line);background:#fff;color:var(--txt)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.s{height:32px;padding:0 12px;font-size:13px}
+.lk{background:none;border:0;padding:0;color:var(--pri2)}
+.lk.del{color:#e0625a}
+.fwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.fw{border:1px solid var(--line2);border-radius:6px;padding:16px 18px}
+.fw h3{margin:0;font-size:16px}
+.fw small{display:block;color:var(--sub);font-size:12px;margin:2px 0 12px}
+.tier{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 10px;padding:10px 0;border-top:1px dashed var(--line2)}
+.tier>b{font-weight:400;padding-top:9px}
+.pair{display:grid;grid-template-columns:22px minmax(0,1fr) 118px;gap:8px;align-items:center}
+.pair em{font-style:normal;font-size:12px;color:var(--sub);text-align:center}
+.pair em.bk{color:var(--warn)}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.rg label{display:block;font-size:14px;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;background:#ecf1ff;color:#3a56c5;border:1px solid #d5defc;margin:2px 4px 2px 0}
+.tag.g{background:#eef8f1;color:var(--ok);border-color:#cfe9d8}
+.tag.o{background:#fff6ec;color:#b45309;border-color:#fde3c4}
+.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:14px 14px;border-bottom:1px solid var(--line2);text-align:left;color:var(--txt);vertical-align:middle}
+th{background:#f5f6fa;color:var(--ink);font-weight:600}
+tr:last-child>td{border-bottom:0}
+td.x{width:52px;color:var(--sub)}
+.exp{background:#fafbfe}
+.exp>td{padding:14px 20px 18px 66px}
+.sw{position:relative;display:inline-block;width:46px;height:24px;border-radius:12px;background:#d4d7de;border:0;vertical-align:middle}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--pri)}
+.sw[aria-checked=true]::after{left:25px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}
+.pg{display:flex;justify-content:flex-end;align-items:center;gap:16px;color:var(--txt);margin-top:14px;font-size:13px}
+.pg b{color:var(--pri)}
+.alert{display:flex;gap:10px;align-items:flex-start;background:#f0f4ff;border:1px solid #dbe4fd;color:#3c4a78;border-radius:4px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+.mono{font-family:Consolas,"SF Mono",monospace;color:var(--txt)}
+.mask{position:fixed;inset:0;background:rgba(15,20,45,.35);display:flex;justify-content:flex-end;z-index:20}
+.drawer{width:min(520px,100%);background:#fff;height:100%;display:flex;flex-direction:column}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line2);font-size:17px;font-weight:600}
+.drawer .bd{padding:20px 22px;display:flex;flex-direction:column;gap:18px;overflow:auto;flex:1}
+.drawer .ft{padding:14px 22px;border-top:1px solid var(--line2);display:flex;justify-content:flex-end;gap:10px}
+.fl{display:flex;flex-direction:column;gap:8px}
+.fl>span{font-size:14px}
+.fl>span i{color:#e0625a;font-style:normal;margin-right:2px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{height:34px;padding:0 14px;border:0;border-right:1px solid var(--line);background:#fff;color:var(--txt)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.okline{display:flex;align-items:center;gap:8px;color:var(--ok);font-size:13px;background:#f2faf5;border-radius:4px;padding:8px 12px}
+/* 问数页 */
+.ask{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:56px 20px 28px}
+.ask::before{content:"";position:absolute;width:760px;height:520px;left:50%;top:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(130,150,255,.16),rgba(190,140,255,.08) 55%,transparent);pointer-events:none}
+.ask>*{position:relative}
+.hello{color:var(--sub);font-size:17px;margin:20px 0 22px}
+.ask h1{margin:0;font-size:36px;font-weight:800;text-align:center}
+.ask h1 em{font-style:normal;background:linear-gradient(90deg,#4f6bf5,#8a5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--txt);margin:22px 0 40px;text-align:center}
+.sugg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;width:min(100%,900px)}
+.sugg button{display:flex;align-items:center;gap:14px;min-height:74px;padding:0 20px;border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.85);color:var(--ink);text-align:left;box-shadow:0 2px 8px rgba(40,50,120,.04)}
+.sugg .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#eef0fb;flex:none;color:var(--pri2)}
+.composer{width:min(100%,1100px);margin-top:auto;padding-top:120px;position:relative}
+.box{border:2px solid transparent;border-radius:12px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4aa3ff,#a855f7) border-box;padding:16px 16px 12px;box-shadow:0 6px 24px rgba(70,80,180,.08)}
+.box input{border:0;outline:0;width:100%;font:inherit;font-size:16px;color:var(--ink);background:none;height:36px}
+.box input::placeholder{color:var(--ph)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.cp{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-size:14px}
+.cp.on{border-color:#9fb3ff;background:#f3f5ff;color:var(--pri)}
+.cp.mute{color:var(--sub)}
+.icons{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--sub)}
+.send{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#eceef4;border:0;color:#fff}
+.out{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--sub);font-size:13px}
+.out .cp{height:32px;font-size:13px;color:var(--ink)}
+.pop{position:absolute;bottom:100%;margin-bottom:10px;background:#fff;border:1px solid var(--line2);border-radius:6px;box-shadow:0 8px 28px rgba(30,40,90,.14);padding:6px;z-index:5;width:260px}
+.pop::after{content:"";position:absolute;bottom:-6px;left:40px;width:10px;height:10px;background:#fff;border:solid var(--line2);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.pop .gt{font-size:12px;color:var(--sub);padding:8px 12px 4px}
+.op{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:6px 12px;border:0;border-radius:4px;background:none;color:var(--ink);text-align:left}
+.op:hover{background:#f5f6fc}
+.op .ck{width:14px;color:var(--pri);flex:none}
+.op small{display:block;color:var(--sub);font-size:12px}
+.op .lv{margin-left:auto;font-size:12px;color:var(--sub)}
+.pop hr{border:0;border-top:1px solid var(--line2);margin:6px 4px}
+.pop .mgr{display:block;padding:8px 12px;font-size:13px}
+.note{font-size:12px;color:var(--sub);margin:8px 2px 0}
+.fab{position:fixed;right:22px;bottom:22px;z-index:10;height:42px;padding:0 18px;border-radius:21px;border:0;background:var(--pri);color:#fff;box-shadow:0 6px 18px rgba(27,42,122,.3)}
+.notes{position:fixed;right:22px;bottom:76px;z-index:10;width:min(380px,calc(100% - 44px));background:#fff;border-radius:10px;box-shadow:0 10px 36px rgba(20,30,80,.2);padding:18px 20px;font-size:13px;color:var(--txt);line-height:1.7}
+.notes h2{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.notes ol{margin:0;padding-left:18px}
+.empty{padding:60px 0;text-align:center;color:var(--sub)}
+@media(max-width:900px){.side{display:none}.page{padding:16px}.pair{grid-template-columns:22px minmax(0,1fr) 96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="shell">
+<nav class="side" id="side" aria-label="系统菜单"></nav>
+<div class="right">
+<div class="tabsbar" id="tabs"></div>
+<main id="main"></main>
+</div>
+</div>
+<button class="fab" id="fab" aria-expanded="false">原型说明</button>
+<div class="notes" id="notes" hidden>
+<h2>模型配置专项 · 原型说明</h2>
+<ol>
+<li>用户在「我的模型」选已适配厂商、填自己的 Key、登记模型，不能填接口地址。</li>
+<li>智能问数的模型下拉在 Auto/Low/Medium/High 之外列出自己的模型；选了个人模型才出现思考等级。</li>
+<li>选个人模型的那一轮固定走 cc 框架：取数过程用用户的模型和 Key；结论与分析仍由系统结果模型完成。</li>
+<li>系统配置每档可配备用模型：主模型首字超时或不可用时改发备用，没配则借结果兜底。</li>
+<li>管理员在「模型配置 › 用户个人模型」查看所有人的配置，Key 只显示掩码。</li>
+</ol>
+<p style="margin:8px 0 0">全部改动挂试行开关 JYF_D=20261217_1。页面里的人和 Key 均为示例数据。</p>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const I={
+ bot:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>',
+ chart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18"/></svg>',
+ db:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>',
+ link:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 15l6-6M8 12l-2 2a3 3 0 004 4l2-2M16 12l2-2a3 3 0 00-4-4l-2 2"/></svg>',
+ shield:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>',
+ doc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+ screen:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+ chev:'<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+ cpu:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+ brain:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1V5a2 2 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 1"/></svg>',
+ star:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
+ msg:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 10h8M8 13h5M9 17l-2 3"/></svg>',
+ clip:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12l-8 8a5 5 0 01-7-7l9-9a3 3 0 014 4l-9 9a1 1 0 01-2-2l8-8"/></svg>',
+ full:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+ plane:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11l18-8-8 18-2-7z"/></svg>',
+ info:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+ ok:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+ arrow:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+ down:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const LV={auto:"自动",off:"关闭",on:"开启",low:"低",medium:"中",high:"高",xhigh:"很高",max:"最高"};
+const st={route:"ask",open:{ask:true,ana:false,gov:false,mcp:false,perm:false,audit:false,plat:true},mcTab:"frame",myTab:"models",exp:{u:0,v:0},drawer:false,dLv:"medium",picked:"auto",menu:false,lvMenu:false,level:"",notes:false,on:{m1:true,m2:true,m3:false}};
+const routes={ask:["智能问数","ask"],my:["我的模型","plat"],mc:["模型配置","plat"]};
+const menus=[["ask","问数工作台",I.bot,[["ask","智能问数"],["","订阅任务"]]],["ana","分析与知识",I.chart],["gov","数据治理",I.db],["mcp","MCP管理",I.link],["perm","权限管理",I.shield],["audit","审计中心",I.doc],["plat","平台管理",I.screen,[["mc","模型配置"],["my","我的模型",1]]]];
+const esc=s=>String(s);
+const sel=(t,cls="",pre="")=>`<button class="sel ${cls}">${pre?`<i>${pre}</i>`:""}<span>${t}</span></button>`;
+
+function side(){
+ $("side").innerHTML=menus.map(([k,n,ic,items])=>{
+  const open=st.open[k]&&items,cur=items&&items.some(([r])=>r===st.route);
+  return `<button class="mg${cur?" cur":""}" data-grp="${k}" aria-expanded="${!!open}">${ic}<span>${n}</span>${I.chev}</button>`+
+  (open?`<div class="sub">${items.map(([r,t,n])=>`<a class="mi" href="#${r||st.route}"${r===st.route?' aria-current="page"':""}>${t}${n?'<span class="new">新</span>':""}</a>`).join("")}</div>`:"");
+ }).join("");
+}
+function tabs(){
+ const list=[["ask","智能问数"],["my","我的模型"],["","问数日志"],["","知识库"],["","分析包管理"],["","连接源管理"],["","指标管理"],["mc","模型配置"],["","订阅任务"],["","SKILL管理"]];
+ $("tabs").innerHTML=list.map(([r,t])=>`<a href="#${r||st.route}" class="${r===st.route?"on":""}">${t}</a>`).join("");
+}
+function head(title,ds,tabs,cur,key){
+ return `<div class="ph"><div><h1>${title}</h1><span class="ds">${ds}</span></div><div class="pt">${tabs.map(([k,t,n])=>`<a href="#${st.route}" data-${key}="${k}" class="${k===cur?"on":""}">${t}${n?' <span class="new">新</span>':""}</a>`).join("")}</div></div>`;
+}
+
+/* ---------- 模型配置 ---------- */
+const FW=[
+ ["cc 框架","Claude Agent SDK · 可接 OpenAI 官方 GPT（本机协议桥）",[["低档","deepseek-flash(AI网关) · AI 网关（主网关）","关闭","glm-5.3-flash · 智谱 GLM Coding","关闭"],["中档","deepseek-flash thinking(AI网关) · AI 网关（主网关）","高","hy4 · 腾讯 TokenHub","开启"],["高档","Claude-sonnet-5-5(官方) · Anthropic 官方","很高","gpt-6.1 · OpenAI 官方","高"]]],
+ ["cx 框架","Codex SDK",[["低档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","低"],["中档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","中","gpt-6.1 · OpenAI 官方","中"],["高档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","高","gpt-6.1 · OpenAI 官方","高"]]],
+ ["react 框架","进程内 ReAct",[["低档","Glm-5.4(官方) · 智谱 GLM Coding","自动"],["中档","Glm-5.4(官方) · 智谱 GLM Coding","自动"],["高档","Glm-5.4(官方) · 智谱 GLM Coding","开启","deepseek-v4-pro · DeepSeek 官方","高"]]],
+ ["agy 框架","Antigravity",[["低档"],["中档"],["高档"]]]];
+function mcFrame(){
+ return `<div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center"><div style="display:flex;align-items:center;gap:12px"><span>目标实例</span><div style="width:200px">${sel("预发")}</div></div></div>
+ <div class="sec">模式</div>
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span style="width:70px">深度模式</span><div style="width:340px">${sel("cc 框架")}</div><span class="hint">效果档 Auto：low 走低档，medium 走中档，high 走高档；思考等级按下面各档设置</span></div>
+ <div class="sec">框架与过程模型<span class="tag o">新增：每档思考等级 · 备用模型</span></div>
+ <div class="fwg">${FW.map(([n,s,ts])=>`<div class="fw"><h3>${n}</h3><small>${s}</small>${ts.map(([t,m,l,b,bl])=>`<div class="tier"><b>${t}</b><div style="display:flex;flex-direction:column;gap:8px">
+  <div class="pair"><em>主</em>${m?sel(m):sel("请选择","ph0")}${m?sel(l,"","思考"):sel("思考等级","ph0")}</div>
+  <div class="pair"><em class="bk">备</em>${b?sel(b):sel(m?"不配：借结果兜底":"请选择","ph0")}${b?sel(bl,"","思考"):sel("—","ph0")}</div></div></div>`).join("")}</div>`).join("")}</div>
+ <p class="hint" style="line-height:1.8;margin:12px 0 0">「主」模型首字超时或不可用时，同一请求改发本档「备」模型，整题重跑也先换它；不配则借下方「兜底模型」。思考等级只列所选型号支持的级别，例如 GPT-6：低～最高（关不掉）；DeepSeek：关闭/高/最高；Sonnet 5.5：关闭～最高。备用不能与主模型是同一个调用目标。</p>
+ <div class="sec">结果与分析模型</div>
+ <div class="rg"><div><label>主模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("Local/deepseek-v4.1-flash(独享) · OpenAPI 内网网关 · 内部")}${sel("自动","","思考")}</div></div>
+ <div><label>兜底模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("deepseek-flash(AI网关) · AI 网关（主网关） · 外部")}${sel("自动","","思考")}</div><p class="hint" style="margin:6px 0 0">主模型首字超时后接管，须与主模型不同</p></div></div>
+ <p class="hint">用户选个人模型问数时，结论与分析仍由这里的结果模型完成。</p>
+ <div style="display:flex;align-items:center;gap:14px;margin-top:22px"><button class="btn p">校验并保存</button><span class="hint">保存成功后配置自动生效，不用重启</span></div>`;
+}
+const USERS=[
+ ["用户 A","u_1001",["OpenAI 官方","Anthropic 官方","DeepSeek 官方"],3,"3（2）","2026-12-17 10:42"],
+ ["用户 B","u_1027",["Kimi 官方"],1,"1（1）","2026-12-16 19:05"],
+ ["用户 C","u_1088",["OpenAI 官方"],2,"2（0）","2026-12-15 09:30"]];
+function mcUsers(){
+ return `<div class="bar"><input class="inp" style="width:260px" placeholder="搜索用户" aria-label="搜索用户"><div style="width:180px">${sel("厂商","ph0")}</div><div style="width:180px">${sel("模型状态","ph0")}</div><span class="hint" style="margin-left:auto">只读：管理员不能代改，也看不到密钥原文</span></div>
+ <div class="tw"><table><thead><tr><th></th><th>用户</th><th>厂商</th><th>Key</th><th>模型（启用）</th><th>最近修改</th><th>操作</th></tr></thead><tbody>
+ ${USERS.map(([n,id,vs,k,m,t],i)=>{const o=st.exp.u===i;return `<tr><td class="x"><button class="lk" data-uexp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td><b style="color:var(--ink);font-weight:500">${n}</b><div class="hint">${id}</div></td><td>${vs.map(v=>`<span class="tag">${v}</span>`).join("")}</td><td>${k}</td><td>${m}</td><td>${t}</td><td><button class="lk" data-uexp="${i}">查看</button></td></tr>`+
+ (o?`<tr class="exp"><td colspan="7"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+ <div><div class="hint" style="margin-bottom:8px">Key</div>${[["OpenAI 官方","工作用","sk-****9a3F"],["Anthropic 官方","家里","sk-****T0q1"],["DeepSeek 官方","默认","sk-****77ab"]].slice(0,k).map(([v,a,s])=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line2)"><span>${v} · ${a}</span><span class="mono">${s}</span></div>`).join("")}</div>
+ <div><div class="hint" style="margin-bottom:8px">模型</div>${[["GPT-6.1 · 我的","gpt-6.1","中",1],["Sonnet 5.5","claude-sonnet-5-5","关闭",1],["DeepSeek Pro","deepseek-v4-pro","高",0]].slice(0,k).map(([a,b,c,on])=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line2)"><span><b style="font-weight:500;color:var(--ink)">${a}</b>　<span class="mono">${b}</span></span><span>思考 ${c}　${on?'<span class="tag g">启用</span>':'<span class="tag" style="background:#f4f4f5;color:var(--sub);border-color:#e9e9eb">停用</span>'}</span></div>`).join("")}</div></div></td></tr>`:"");}).join("")}
+ </tbody></table></div><div class="pg">共 3 条 <span>‹</span><b>1</b><span>›</span><span>10条/页</span></div>`;
+}
+function mc(){
+ const t=[["frame","框架与模式"],["vendor","模型厂商"],["list","模型列表"],["users","用户个人模型",1],["log","变更记录"]];
+ const body=st.mcTab==="frame"?mcFrame():st.mcTab==="users"?mcUsers():`<div class="empty">本页签这次没有改动，沿用现有页面。<br>厂商列表会多出「OpenAI 官方」一行（外部厂商）。</div>`;
+ return `<div class="page">${head("模型配置","维护问数使用的厂商、模型和框架。目标实例只作用于框架与模式。",t,st.mcTab,"mc")}${body}</div>`;
+}
+
+/* ---------- 我的模型 ---------- */
+const VENDORS=[["OpenAI 官方","GPT 系 · cc 经协议桥接入",1],["Anthropic 官方","Claude 系",1],["DeepSeek 官方","deepseek-v4 系",1],["Kimi 官方","K3.1 系（思考关不掉）",0],["智谱 GLM Coding","GLM 5.3 系",0],["腾讯 TokenHub","混元 hy 系等",0]];
+const MODELS=[["m1","GPT-6.1 · 我的","OpenAI 官方 · 工作用","gpt-6.1","中","低～最高",1],["m2","Sonnet 5.5","Anthropic 官方 · 家里","claude-sonnet-5-5","关闭","关闭～最高",0],["m3","DeepSeek Pro","DeepSeek 官方 · 默认","deepseek-v4-pro","高","关闭/高/最高",0]];
+function myVendors(){
+ return `<div class="tw"><table><thead><tr><th></th><th>厂商</th><th>说明</th><th>类型</th><th>我的 Key</th><th>操作</th></tr></thead><tbody>
+ ${VENDORS.map(([n,s,k],i)=>{const o=st.exp.v===i;return `<tr><td class="x"><button class="lk" data-vexp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td style="color:var(--ink)">${n}</td><td>${s}</td><td><span class="tag">外部厂商</span></td><td>${k?`${k} 把`:'<span class="hint">未配置</span>'}</td><td><button class="lk" data-vexp="${i}">${k?"管理 Key":"添加 Key"}</button></td></tr>`+
+ (o?`<tr class="exp"><td colspan="6"><div style="display:flex;flex-direction:column;gap:10px">
+ <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 14px;background:#fff;border:1px solid var(--line2);border-radius:4px"><b style="font-weight:500;color:var(--ink)">工作用</b><span class="mono">sk-****9a3F</span><span class="tag g">连通正常 · 12-17 10:40</span><span style="margin-left:auto;display:flex;gap:16px"><button class="lk">测试</button><button class="lk">替换密钥</button><button class="lk del">删除</button></span></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto auto;gap:10px;align-items:center"><input class="inp" placeholder="Key 名称，如 个人测试" aria-label="Key 名称"><input class="inp" type="password" placeholder="粘贴密钥原文，保存后只显示掩码" aria-label="密钥"><button class="btn">测试连通</button><button class="btn p">添加</button></div>
+ </div></td></tr>`:"");}).join("")}
+ </tbody></table></div><p class="hint">只列已适配、cc 框架接得上的厂商，不能自己填接口地址；要接新厂商请联系管理员。</p>`;
+}
+function myModels(){
+ return `<div class="bar"><input class="inp" style="width:260px" placeholder="搜索模型" aria-label="搜索模型"><div style="width:180px">${sel("厂商","ph0")}</div><button class="btn p" style="margin-left:auto" data-drawer="1">新增模型</button></div>
+ <div class="tw"><table><thead><tr><th>显示名</th><th>厂商 · Key</th><th>实际模型</th><th>平时思考等级</th><th>启用</th><th>操作</th></tr></thead><tbody>
+ ${MODELS.map(([id,n,v,m,l,r,def])=>`<tr><td style="color:var(--ink)">${n}${def?' <span class="tag g">默认模型</span>':''}</td><td>${v}</td><td class="mono">${m}</td><td>${l}<div class="hint">可选：${r}</div></td><td><button class="sw" role="switch" aria-label="启用 ${n}" aria-checked="${st.on[id]}" data-sw="${id}"></button></td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk">测试</button>　<button class="lk del">删除</button></td></tr>`).join("")}
+ </tbody></table></div><p class="hint">「默认模型」是新会话没选模型时用的模型；「平时思考等级」是每个型号自己的默认等级，问数时还能临时换。启用的模型会出现在智能问数的模型下拉里。</p>`;
+}
+function drawer(){
+ if(!st.drawer)return "";
+ const lv=["low","medium","high","xhigh","max"];
+ return `<div class="mask" data-close="1"><div class="drawer" role="dialog" aria-label="新增模型"><header>新增模型<button class="lk" data-close="1" aria-label="关闭" style="color:var(--sub);font-size:20px">×</button></header>
+ <div class="bd">
+ <div class="fl"><span><i>*</i>厂商</span>${sel("OpenAI 官方","on")}</div>
+ <div class="fl"><span><i>*</i>Key</span>${sel("工作用 · sk-****9a3F")}</div>
+ <div class="fl"><span><i>*</i>实际模型</span>${sel("gpt-6.1")}<span class="hint">用这把 Key 拉取到 12 个可用模型；厂商不提供列表时可手填</span></div>
+ <div class="fl"><span>显示名</span><input class="inp" value="GPT-6.1 · 我的" aria-label="显示名"></div>
+ <div class="fl"><span>平时思考等级</span><div class="seg">${lv.map(l=>`<button aria-pressed="${l===st.dLv}" data-dlv="${l}">${LV[l]}</button>`).join("")}</div><span class="hint">只列 gpt-6.1 支持的等级（GPT-6 系关不掉思考）；问数时还能临时换</span></div>
+ <div class="okline">${I.ok}连通成功 · 820 ms · 可用于取数过程（cc 框架）</div>
+ </div>
+ <div class="ft"><button class="btn" data-close="1">取消</button><button class="btn">测试连通</button><button class="btn p" data-close="1">保存</button></div></div></div>`;
+}
+function my(){
+ const t=[["vendors","模型厂商与 Key"],["models","我的模型"]];
+ return `<div class="page">${head("我的模型","用自己的 Key 跑取数过程；结论与分析始终由系统模型完成",t,st.myTab,"my")}
+ <div class="alert">${I.info}<span>选了个人模型后，取数过程中的表结构、SQL 与样本数据会发给你选的厂商（外部厂商只给样本，不给全量明细）。Key 只保存在服务器、页面只显示掩码；系统管理员能看到你配置了哪些厂商和模型。</span></div>
+ ${st.myTab==="vendors"?myVendors():myModels()}</div>${drawer()}`;
+}
+
+/* ---------- 智能问数 ---------- */
+const MINE=[{id:"m1",n:"GPT-6.1 · 我的",v:"OpenAI 官方",lv:["low","medium","high","xhigh","max"],d:"medium",def:true},{id:"m2",n:"Sonnet 5.5",v:"Anthropic 官方",lv:["off","low","medium","high","xhigh","max"],d:"off"}];
+const SYS=[["auto","Auto"],["low","Low"],["medium","Medium"],["high","High"]];
+function ask(){
+ const mine=MINE.filter(x=>st.on[x.id]);
+ const m=MINE.find(x=>x.id===st.picked&&st.on[x.id]);
+ const level=m?(st.level||m.d):"";
+ const name=m?m.n:SYS.find(([k])=>k===st.picked)[1];
+ const menu=st.menu?`<div class="pop" style="left:0"><div class="gt">系统</div>${SYS.map(([k,l])=>`<button class="op" data-pick="${k}"><span class="ck">${st.picked===k?I.ok:""}</span>${l}</button>`).join("")}<hr><div class="gt">我的模型</div>${mine.length?mine.map(x=>`<button class="op" data-pick="${x.id}"><span class="ck">${st.picked===x.id?I.ok:""}</span><span>${x.n}${x.def?`<small>${x.v} · 默认</small>`:`<small>${x.v}</small>`}</span><span class="lv">思考 ${LV[x.d]}</span></button>`).join("")+'<a class="mgr" href="#my">管理我的模型 ›</a>':'<a class="mgr" href="#my">添加个人模型 ›</a>'}</div>`:"";
+ const lvMenu=st.lvMenu&&m?`<div class="pop" style="left:150px;width:200px"><div class="gt">本轮思考等级</div>${m.lv.map(l=>`<button class="op" data-lv="${l}"><span class="ck">${l===level?I.ok:""}</span>${LV[l]}${l===m.d?'<span class="lv">平时</span>':""}</button>`).join("")}</div>`:"";
+ return `<div class="page ask">
+ <div class="hello">你好，示例用户，我是你的数据助手</div>
+ <h1>想了解<em>「HiggsDomino-印尼」</em>的哪些数据？</h1>
+ <p class="lead">可以进行复杂问题与深度探究，可拆解原因、连续追问，并结合上下文逐步分析；也可以选择 Skill 执行固定分析</p>
+ <div class="sugg">${["近7天赛事比赛新增人数趋势如何？","本周赛事净值(修正口径)比上周涨了吗？","近7天赛事次日留存用户数变化趋势？","本月赛事发放金币(修正口径)环比上月如何？"].map(q=>`<button><span class="ic">${I.msg}</span>${q}</button>`).join("")}</div>
+ <div class="composer"><div style="position:relative">${menu}${lvMenu}</div>
+ <div class="box"><input placeholder="请输入你的问题" aria-label="输入问题">
+ <div class="tools">
+ <button class="cp${m?" on":""}" id="pick" aria-expanded="${st.menu}">${I.cpu}${name}${I.down}</button>
+ ${m?`<button class="cp on" id="lvbtn" aria-expanded="${st.lvMenu}">${I.brain}思考 · ${LV[level]}${I.down}</button>`:""}
+ <span class="cp">${I.doc.replace('width="20" height="20"','width="16" height="16"')}HiggsDomino-印尼${I.down}</span>
+ <span class="cp mute">${I.star}选择技能${I.down}</span>
+ <span class="icons">${I.clip}${I.full}<button class="send" aria-label="发送">${I.plane}</button></span>
+ </div></div>
+ <div class="out">产出：<span class="cp">飞书文档</span><span style="margin-left:auto">${m?`个人模型 · 取数过程用你的 ${m.v} Key，结论由系统模型生成`:"系统档位 · 模型与思考等级由系统决定"}</span></div>
+ </div></div>`;
+}
+
+function render(){
+ const r=location.hash.slice(1);
+ st.route=routes[r]?r:"ask";
+ side();tabs();
+ $("main").innerHTML=st.route==="mc"?mc():st.route==="my"?my():ask();
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button,a");if(!t)return;
+ const d=t.dataset;
+ if(d.grp){st.open[d.grp]=!st.open[d.grp];side();return;}
+ if(t.id==="fab"){st.notes=!st.notes;$("notes").hidden=!st.notes;t.setAttribute("aria-expanded",st.notes);return;}
+ if(d.mc){e.preventDefault();st.mcTab=d.mc;}
+ else if(d.my){e.preventDefault();st.myTab=d.my;}
+ else if(d.uexp){st.exp.u=st.exp.u===+d.uexp?-1:+d.uexp;}
+ else if(d.vexp){st.exp.v=st.exp.v===+d.vexp?-1:+d.vexp;}
+ else if(d.sw){st.on[d.sw]=!st.on[d.sw];if(st.picked===d.sw&&!st.on[d.sw])st.picked="auto";}
+ else if(d.drawer){st.drawer=true;}
+ else if(d.close){if(e.target.closest("[data-close]")!==t&&t.classList.contains("mask"))return;st.drawer=false;}
+ else if(d.dlv){st.dLv=d.dlv;}
+ else if(t.id==="pick"){st.menu=!st.menu;st.lvMenu=false;}
+ else if(t.id==="lvbtn"){st.lvMenu=!st.lvMenu;st.menu=false;}
+ else if(d.pick){const m=MINE.find(x=>x.id===d.pick);st.picked=d.pick;st.level=m?m.d:"";st.menu=false;}
+ else if(d.lv){st.level=d.lv;st.lvMenu=false;}
+ else return;
+ render();
+});
+document.addEventListener("click",e=>{if(e.target.classList&&e.target.classList.contains("mask")){st.drawer=false;render();}});
+addEventListener("hashchange",()=>{st.menu=false;st.lvMenu=false;render();});
+render();
+}
+</script>
+</body>
+</html>
