@@ -145,6 +145,18 @@ td.x{width:52px;color:var(--sub)}
 .notes h2{margin:0 0 8px;font-size:15px;color:var(--ink)}
 .notes ol{margin:0;padding-left:18px}
 .empty{padding:60px 0;text-align:center;color:var(--sub)}
+.chg{display:inline-block;font-size:11px;line-height:16px;padding:0 6px;border-radius:8px;background:#fff1e6;color:#c2410c;border:1px solid #fdba74;margin-left:6px;font-weight:400;vertical-align:middle;white-space:nowrap}
+body.nochg .chg{display:none}
+.egs{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:18px;overflow:hidden;height:36px;background:#fff}
+.egs>span{padding:0 10px 0 12px;color:var(--sub);font-size:13px}
+.egs button{height:100%;border:0;border-left:1px solid var(--line2);background:#fff;padding:0 14px;color:var(--txt);font-size:14px}
+.egs button[aria-pressed=true]{background:var(--pri);color:#fff}
+.eg{display:inline-block;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;margin:2px 4px 2px 0;border:1px solid}
+.eg.y{background:#eef8f1;color:var(--ok);border-color:#cfe9d8}
+.eg.n{background:#f4f4f5;color:var(--sub);border-color:#e9e9eb;text-decoration:line-through}
+.egl{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:4px}
+.egl.y{color:var(--ok);background:#f2faf5}
+.egl.n{color:#b45309;background:#fff7ed}
 @media(max-width:900px){.side{display:none}.page{padding:16px}.pair{grid-template-columns:22px minmax(0,1fr) 120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -162,14 +174,14 @@ td.x{width:52px;color:var(--sub)}
 <div class="notes" id="notes" hidden>
 <h2>模型配置专项 · 原型说明</h2>
 <ol>
-<li>用户在「问数工作台 › 我的模型」选已适配厂商、填自己的 Key、登记模型，不能填接口地址；新增模型、换型号或换 Key 都要先测通才能启用。</li>
-<li>智能问数的模型下拉在 Auto/Low/Medium/High 之外列出自己的模型；每个个人模型右侧有思考等级下拉，选定模型后在那里选本轮等级（只有一级的显示为文字），输入框旁不再单放思考按钮。切换模型会新开会话。</li>
-<li>思考等级不是统一的「低中高」：每个厂商、每类型号能选哪些、叫什么、发给厂商的值是什么，由管理员在「模型配置 › 模型厂商」登记，所有下拉都照登记显示（例如 DeepSeek 只有 不思考/high/max，智谱只有 关/开，Kimi K3.1 固定思考不可调）。</li>
-<li>选个人模型的那一轮固定走 cc 框架：取数过程用用户的模型和 Key；结论与分析仍由系统结果模型完成。</li>
+<li>用户在「问数工作台 › 我的模型」选已适配厂商、填自己的 Key、登记模型，不能填接口地址；新增模型、换型号或换 Key 都要先测通才能启用。<span class="chg">12-28 改</span> 每个模型显示「可用框架」（cc / cx），测连通按框架分别给结果，可设默认框架。</li>
+<li>智能问数的模型下拉在 Auto/Low/Medium/High 之外列出自己的模型；每个个人模型右侧有思考等级下拉，选定模型后在那里选本轮等级（只有一级的显示为文字），输入框旁不再单放思考按钮。切换模型会新开会话。<span class="chg">12-28 改</span> 选了个人模型后，模型按钮右侧出现框架切换（cc / cx），只列该模型能用的框架，默认选它的默认框架；只能用一个框架的直接显示框架名。</li>
+<li>思考等级不是统一的「低中高」：每个厂商、每类型号能选哪些、叫什么、发给厂商的值是什么，由管理员在「模型配置 › 模型厂商」登记，所有下拉都照登记显示（例如 DeepSeek 为 不思考/low/high/max，智谱 GLM 5.3/5.4 为 low～max（关不掉），Kimi K3.1 为 low/high/max）。<span class="chg">12-28 改</span> 示例按 12-28 重新核对的登记更新。</li>
+<li><span class="chg">12-28 改</span> 选个人模型的那一轮走用户选的框架（cc 或 cx），不再固定 cc：取数过程用用户的模型和 Key；结论与分析仍由系统结果模型完成。不做协议转换：GPT 这类只有 OpenAI 接口的厂商只能用 cx，只有 Anthropic 接口的（Anthropic、DeepSeek、智谱、MiniMax 官方）只能用 cc。</li>
 <li>系统配置每档（含可不填的极高档）可配备用模型：主模型首字超时或不可用时改发备用，没配则借结果兜底。</li>
 <li>管理员在「模型配置 › 用户个人模型」查看所有人的配置，Key 只显示掩码。</li>
 </ol>
-<p style="margin:8px 0 0">全部改动挂试行开关 JYF_D=20261217_1。页面里的人和 Key 均为示例数据。</p>
+<p style="margin:8px 0 0">全部改动挂试行开关 A 槽（JYF_A=20261224）。页面里的人和 Key 均为示例数据。橙色「12-28 改」标出本次修改的地方。<button class="lk" id="chgtoggle">隐藏修改标记</button></p>
 </div>
 
 <script>
@@ -198,18 +210,26 @@ const I={
 };
 /* 厂商思考等级登记（管理员在「模型配置 › 模型厂商」维护）：[型号匹配, 请求参数, [[发给厂商的值, 显示名],...], 平时默认值] */
 const EFF5=[["low","low"],["medium","medium"],["high","high"],["xhigh","xhigh"],["max","max"]];
+const LHM=[["low","low"],["high","high"],["max","max"]];
+const OFF5=[["off","不思考"]].concat(EFF5);
+const DSK=[["off","不思考"],["low","low"],["high","high"],["max","max"]];
+const GLM=[["low","low"],["medium","medium"],["high","high"],["max","max"]];
+/* 第 4 项：可用框架（cc 要厂商有 Anthropic 接口，cx 要有 Responses 接口；12-28 起不做协议转换） */
 const VT=[
- ["AI 网关（主网关）","外部",[["claude-opus-5-5","effort",EFF5,"high"],["deepseek-flash","thinking.type + effort",[["disabled","不思考"],["high","high"],["max","max"]],"disabled"],["gpt-6.1-sol","reasoning.effort",[["low","low"],["medium","medium"],["high","high"]],"low"]]],
- ["OpenAI 官方","外部 · 新增",[["gpt-6","reasoning.effort（关不掉）",EFF5,"low"]]],
- ["Anthropic 官方","外部",[["claude-sonnet-5-5","thinking + effort",[["disabled","不思考"]].concat(EFF5),"disabled"]]],
- ["DeepSeek 官方","外部",[["deepseek","thinking.type + reasoning_effort",[["disabled","不思考"],["high","high"],["max","max"]],"disabled"]]],
- ["智谱 GLM Coding","外部",[["glm","thinking.type",[["disabled","关"],["enabled","开"]],"disabled"]]],
- ["Kimi 官方","外部",[["k3.1","无（关不掉，强度固定）",[["enabled","固定思考"]],"enabled"]]],
- ["腾讯 TokenHub","外部",[["hy","thinking.type",[["disabled","关"],["enabled","开"]],"disabled"]]],
- ["OpenAPI 内网网关","内部",[["glm-5.3","reasoning_effort（关不掉）",[["low","low"],["high","high"],["max","max"]],"low"],["deepseek","thinking.type + effort",[["disabled","不思考"],["high","high"],["max","max"]],"disabled"]]]];
+ ["AI 网关","外部",[["claude-opus-5-6","effort（关不掉）",EFF5,"medium"],["deepseek","thinking.type + effort",DSK,"off"],["glm-5.4","effort（关不掉）",GLM,"low"],["gpt-6.3","reasoning.effort（关不掉）",EFF5,"low"]],["cc","codex"]],
+ ["内网网关","内部",[["glm-5.3","reasoning_effort（关不掉）",LHM,"low"],["deepseek","enable_thinking + effort",DSK,"off"]],["cc","codex"]],
+ ["Anthropic 官方","外部",[["claude-sonnet-5-6","effort（关不掉）",EFF5,"low"],["claude-sonnet-5-5","thinking + effort",OFF5,"off"]],["cc"]],
+ ["OpenAI 官方","外部",[["gpt-6.3","reasoning.effort（关不掉）",EFF5,"low"],["gpt-6-luna","reasoning.effort",OFF5,"off"]],["codex"]],
+ ["DeepSeek 官方","外部",[["deepseek","thinking.type + reasoning_effort",DSK,"off"]],["cc"]],
+ ["智谱官方（Coding 订阅）","外部",[["glm-5.4","effort（关不掉）",GLM,"low"],["glm","thinking.type",[["off","关"],["on","开"]],"off"]],["cc"]],
+ ["Kimi 官方（Coding 订阅）","外部",[["k3.1","effort（关不掉）",LHM,"high"]],["cc","codex"]],
+ ["腾讯 TokenHub（聚合）","外部",[["hy","thinking.type",[["off","关"],["on","开"]],"off"]],["cc","codex"]]];
+const EGN={cc:"cc",codex:"cx"};
+const egTags=(ok,all=["cc","codex"])=>all.map(e=>`<span class="eg ${ok.includes(e)?"y":"n"}">${EGN[e]}</span>`).join("");
+
 const lvName=(lv,v)=>(lv.find(x=>x[0]===v)||[v,v])[1];
 const lvRange=lv=>lv.map(x=>x[1]).join(" / ");
-const st={route:"ask",open:{ask:true,ana:false,gov:false,mcp:false,perm:false,audit:false,plat:true},mcTab:"frame",myTab:"models",exp:{u:0,v:0,t:1},drawer:false,dLv:"low",picked:"auto",menu:false,level:"",notes:false,on:{m1:true,m2:true,m3:false,m4:true},lvFor:"",lvOf:{}};
+const st={egOf:{},route:"ask",open:{ask:true,ana:false,gov:false,mcp:false,perm:false,audit:false,plat:true},mcTab:"frame",myTab:"models",exp:{u:0,v:0,t:1},drawer:false,dLv:"low",picked:"auto",menu:false,level:"",notes:false,on:{m1:true,m2:true,m3:false,m4:true},lvFor:"",lvOf:{}};
 const routes={ask:["智能问数","ask"],my:["我的模型","ask"],mc:["模型配置","plat"]};
 const menus=[["ask","问数工作台",I.bot,[["ask","智能问数"],["my","我的模型",1],["","订阅任务"]]],["ana","分析与知识",I.chart],["gov","数据治理",I.db],["mcp","MCP管理",I.link],["perm","权限管理",I.shield],["audit","审计中心",I.doc],["plat","平台管理",I.screen,[["mc","模型配置"]]]];
 const esc=s=>String(s);
@@ -232,9 +252,9 @@ function head(title,ds,tabs,cur,key){
 
 /* ---------- 模型配置 ---------- */
 const FW=[
- ["cc 框架","Claude Agent SDK · 可接 OpenAI 官方 GPT（本机协议桥）",[["低档","deepseek-flash(AI网关) · AI 网关（主网关）","不思考","glm-5.3-flash · 智谱 GLM Coding","关"],["中档","deepseek-flash(AI网关) · AI 网关（主网关）","high","hy4 · 腾讯 TokenHub","开"],["高档","Claude-sonnet-5-5(官方) · Anthropic 官方","xhigh","gpt-6.1 · OpenAI 官方","high"],["极高档","Claude-opus-5-5(AI网关) · AI 网关（主网关）","max","",""]]],
- ["cx 框架","Codex SDK",[["低档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","low"],["中档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","medium","gpt-6.1 · OpenAI 官方","medium"],["高档","Gpt-6.1-sol(AI网关) · AI 网关（主网关）","high","gpt-6.1 · OpenAI 官方","high"],["极高档"]]],
- ["react 框架","进程内 ReAct",[["低档","Glm-5.4(官方) · 智谱 GLM Coding","关"],["中档","Glm-5.4(官方) · 智谱 GLM Coding","关"],["高档","Glm-5.4(官方) · 智谱 GLM Coding","开","deepseek-v4-pro · DeepSeek 官方","high"]]],
+ ["cc 框架","Claude Agent SDK · 只接有 Anthropic 接口的厂商<span class=\"chg\">12-28 改</span>",[["低档","deepseek-flash(AI网关) · AI 网关","不思考","glm-5.3-flash · 智谱官方（Coding 订阅）","low"],["中档","deepseek-flash(AI网关) · AI 网关","high","hy4 · 腾讯 TokenHub（聚合）","开"],["高档","Claude-sonnet-5-6(AI网关) · AI 网关","medium","claude-sonnet-5-6 · Anthropic 官方<span class=\"chg\">12-28 改</span>","medium"],["极高档","Claude-opus-5-6(AI网关) · AI 网关","max","",""]]],
+ ["cx 框架","Codex SDK · 只接有 Responses 接口的厂商<span class=\"chg\">12-28 改</span>",[["低档","Gpt-6.1-sol(AI网关) · AI 网关","low"],["中档","Gpt-6.1-sol(AI网关) · AI 网关","medium","gpt-6.3 · OpenAI 官方","medium"],["高档","Gpt-6.3-astra(AI网关) · AI 网关","high","gpt-6.3 · OpenAI 官方","high"],["极高档"]]],
+ ["react 框架","进程内 ReAct",[["低档","Glm-5.4(官方) · 智谱官方（Coding 订阅）","low"],["中档","Glm-5.4(官方) · 智谱官方（Coding 订阅）","low"],["高档","Glm-5.4(官方) · 智谱官方（Coding 订阅）","high","deepseek-v4-pro · DeepSeek 官方","high"]]],
  ["agy 框架","Antigravity",[["低档"],["中档"],["高档"]]]];
 function mcFrame(){
  return `<div style="display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center"><div style="display:flex;align-items:center;gap:12px"><span>目标实例</span><div style="width:200px">${sel("预发")}</div></div></div>
@@ -244,10 +264,10 @@ function mcFrame(){
  <div class="fwg">${FW.map(([n,s,ts])=>`<div class="fw"><h3>${n}</h3><small>${s}</small>${ts.map(([t,m,l,b,bl])=>{const ul=t==="极高档";return `<div class="tier"><b>${t}${ul?'<div class="hint" style="font-weight:400;font-size:12px">可不填</div>':""}</b><div style="display:flex;flex-direction:column;gap:8px">
   <div class="pair"><em>主</em>${m?sel(m):sel(ul?"不填：沿用高档":"请选择","ph0")}${m?sel(l,"","思考"):sel(ul?"—":"思考等级","ph0")}</div>
   <div class="pair"><em class="bk">备</em>${b?sel(b):sel(m?(ul?"不配：借高档备用":"不配：借结果兜底"):(ul?"—":"请选择"),"ph0")}${b?sel(bl,"","思考"):sel("—","ph0")}</div></div></div>`;}).join("")}</div>`).join("")}</div>
- <p class="hint" style="line-height:1.8;margin:12px 0 0">「主」模型首字超时或不可用时，同一请求改发本档「备」模型，整题重跑也先换它；不配则借下方「兜底模型」。思考等级下拉照「模型厂商」里登记的这家、这类型号的可选值列出，名字也用厂商自己的说法，例如 GPT-6：low～max（关不掉）；DeepSeek：不思考 / high / max；智谱：关 / 开；Kimi K3.1：固定思考。极高档不填时沿用高档。备用不能与主模型是同一个调用目标。</p>
+ <p class="hint" style="line-height:1.8;margin:12px 0 0">「主」模型首字超时或不可用时，同一请求改发本档「备」模型，整题重跑也先换它；不配则借下方「兜底模型」。思考等级下拉照「模型厂商」里登记的这家、这类型号的可选值列出，名字也用厂商自己的说法，例如 GPT-6.3：low～max（关不掉）；DeepSeek：不思考 / low / high / max；智谱 GLM 5.4：low～max（关不掉）；Kimi K3.1：low / high / max。极高档不填时沿用高档。备用不能与主模型是同一个调用目标。</p>
  <div class="sec">结果与分析模型</div>
- <div class="rg"><div><label>主模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("Local/deepseek-v4.1-flash(独享) · OpenAPI 内网网关 · 内部")}${sel("自动","","思考")}</div></div>
- <div><label>兜底模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("deepseek-flash(AI网关) · AI 网关（主网关） · 外部")}${sel("自动","","思考")}</div><p class="hint" style="margin:6px 0 0">主模型首字超时后接管，须与主模型不同</p></div></div>
+ <div class="rg"><div><label>主模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("Local/deepseek-v4.1-flash(独享) · 内网网关 · 内部")}${sel("自动","","思考")}</div></div>
+ <div><label>兜底模型</label><div class="pair" style="grid-template-columns:minmax(0,1fr) 118px">${sel("deepseek-flash(AI网关) · AI 网关 · 外部")}${sel("自动","","思考")}</div><p class="hint" style="margin:6px 0 0">主模型首字超时后接管，须与主模型不同</p></div></div>
  <p class="hint">用户选个人模型问数时，结论与分析仍由这里的结果模型完成。</p>
  <div style="display:flex;align-items:center;gap:14px;margin-top:22px"><button class="btn p">校验并保存</button><span class="hint">保存成功后配置自动生效，不用重启</span></div>`;
 }
@@ -267,9 +287,9 @@ function mcUsers(){
 function chips(lv,d){return lv.map(([v,n])=>`<span class="tag${v===d?" g":""}" style="margin:2px 6px 2px 0">${n}${n!==v?` <span class="mono" style="opacity:.7">${v}</span>`:""}${v===d?" · 平时":""}</span>`).join("");}
 function mcVendor(){
  return `<div class="bar"><input class="inp" style="width:260px" placeholder="搜索厂商" aria-label="搜索厂商"><span class="hint" style="margin-left:auto">本次新增：每家厂商登记「思考等级」，系统配置、我的模型、问数下拉都照这里显示</span><button class="btn p">新增厂商</button></div>
- <div class="tw"><table><thead><tr><th></th><th>厂商</th><th>类型</th><th>思考等级</th><th>操作</th></tr></thead><tbody>
- ${VT.map(([n,k,rules],i)=>{const o=st.exp.t===i;return `<tr><td class="x"><button class="lk" data-texp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td style="color:var(--ink)">${n}</td><td><span class="tag">${k}</span></td><td>${rules.map(r=>`<div><span class="mono">${r[0]}*</span>　${lvRange(r[2])}</div>`).join("")}</td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk" data-texp="${i}">思考等级</button></td></tr>`+
- (o?`<tr class="exp"><td colspan="5"><div class="hint" style="margin-bottom:8px">按型号名前缀从上往下匹配，取第一条；可选值的「显示名」给页面看，「发给厂商的值」原样放进请求参数</div>
+ <div class="tw"><table><thead><tr><th></th><th>厂商</th><th>类型</th><th>可用框架<span class="chg">12-28 改</span></th><th>思考等级</th><th>操作</th></tr></thead><tbody>
+ ${VT.map(([n,k,rules,egs],i)=>{const o=st.exp.t===i;return `<tr><td class="x"><button class="lk" data-texp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td style="color:var(--ink)">${n}</td><td><span class="tag">${k}</span></td><td>${egTags(egs)}</td><td>${rules.map(r=>`<div><span class="mono">${r[0]}*</span>　${lvRange(r[2])}</div>`).join("")}</td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk" data-texp="${i}">思考等级</button></td></tr>`+
+ (o?`<tr class="exp"><td colspan="6"><div class="hint" style="margin-bottom:8px">按型号名前缀从上往下匹配，取第一条；可选值的「显示名」给页面看，「发给厂商的值」原样放进请求参数</div>
  <div class="tw" style="margin:0"><table><thead><tr><th>型号匹配</th><th>请求参数</th><th>可选值（显示名 · 发给厂商的值）</th><th>操作</th></tr></thead><tbody>
  ${rules.map(([mt,pa,lv,d])=>`<tr><td class="mono">${mt}*</td><td class="mono">${pa}</td><td>${chips(lv,d)}</td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk">实测</button>　<button class="lk del">删除</button></td></tr>`).join("")}
  </tbody></table></div><div style="display:flex;align-items:center;gap:14px;margin-top:10px"><button class="btn">+ 新增规则</button><span class="hint">新加的值先用这家的 Key 实测，厂商报错的标红提示；保存后下一问即生效，新型号不用改代码</span></div></td></tr>`:"");}).join("")}
@@ -282,47 +302,54 @@ function mc(){
 }
 
 /* ---------- 我的模型 ---------- */
-const VENDORS=[["OpenAI 官方","GPT 系 · cc 经协议桥接入",1],["Anthropic 官方","Claude 系",1],["DeepSeek 官方","deepseek-v4 系",1],["Kimi 官方","K3.1 系（思考关不掉）",0],["智谱 GLM Coding","GLM 5.3 系",0],["腾讯 TokenHub","混元 hy 系等",0]];
-const MODELS=[["m1","GPT-6.1 · 我的","OpenAI 官方 · 工作用","gpt-6.1","medium",lvRange(VT[1][2][0][2])+"（关不掉）",1],["m2","Sonnet 5.5","Anthropic 官方 · 家里","claude-sonnet-5-5","不思考",lvRange(VT[2][2][0][2]),0],["m3","DeepSeek Pro","DeepSeek 官方 · 默认","deepseek-v4-pro","high",lvRange(VT[3][2][0][2]),0]];
+const VENDORS=[["OpenAI 官方","GPT 系",1,["codex"]],["Anthropic 官方","Claude 系",1,["cc"]],["DeepSeek 官方","deepseek-v4 系",1,["cc"]],["AI 网关","Claude / GPT / DeepSeek / GLM 等",1,["cc","codex"]],["Kimi 官方（Coding 订阅）","K3.1 系（思考关不掉）",0,["cc","codex"]],["智谱官方（Coding 订阅）","GLM 5.x 系",0,["cc"]],["腾讯 TokenHub（聚合）","混元 hy 系等",0,["cc","codex"]]];
+/* [编号, 显示名, 厂商 · Key, 实际模型, 平时等级, 可选等级, 默认模型, 可用框架(测通的), 不可用框架及原因, 默认框架] */
+const MODELS=[
+ ["m1","GPT-6.3 · 我的","OpenAI 官方 · 工作用","gpt-6.3-astra","low",lvRange(EFF5)+"（关不掉）",1,["codex"],{cc:"厂商没有 Anthropic 接口"},"codex"],
+ ["m2","Sonnet 5.6","Anthropic 官方 · 家里","claude-sonnet-5-6","low",lvRange(EFF5)+"（关不掉）",0,["cc"],{codex:"厂商没有 Responses 接口"},"cc"],
+ ["m3","DeepSeek Pro","DeepSeek 官方 · 默认","deepseek-v4-pro","不思考",lvRange(DSK),0,["cc"],{codex:"厂商没有 Responses 接口"},"cc"],
+ ["m4","Kimi K3.1","Kimi 官方（Coding 订阅） · 订阅","k3.1-pro","high",lvRange(LHM),0,["cc","codex"],{},"cc"],
+ ["m5","GPT-6.1（网关）","AI 网关 · 公司","gpt-6.1-sol","low",lvRange(EFF5)+"（关不掉）",0,["codex"],{cc:"测连通失败：网关转换后该型号不支持调用工具"},"codex"]];
 function myVendors(){
- return `<div class="tw"><table><thead><tr><th></th><th>厂商</th><th>说明</th><th>类型</th><th>我的 Key</th><th>操作</th></tr></thead><tbody>
- ${VENDORS.map(([n,s,k],i)=>{const o=st.exp.v===i;return `<tr><td class="x"><button class="lk" data-vexp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td style="color:var(--ink)">${n}</td><td>${s}</td><td><span class="tag">外部厂商</span></td><td>${k?`${k} 把`:'<span class="hint">未配置</span>'}</td><td><button class="lk" data-vexp="${i}">${k?"管理 Key":"添加 Key"}</button></td></tr>`+
+ return `<div class="tw"><table><thead><tr><th></th><th>厂商</th><th>说明</th><th>可用框架<span class="chg">12-28 改</span></th><th>我的 Key</th><th>操作</th></tr></thead><tbody>
+ ${VENDORS.map(([n,s,k,egs],i)=>{const o=st.exp.v===i;return `<tr><td class="x"><button class="lk" data-vexp="${i}" aria-label="展开" aria-expanded="${o}" style="color:var(--sub);transform:rotate(${o?90:0}deg);display:inline-block">${I.arrow}</button></td><td style="color:var(--ink)">${n}</td><td>${s}</td><td>${egTags(egs)}</td><td>${k?`${k} 把`:'<span class="hint">未配置</span>'}</td><td><button class="lk" data-vexp="${i}">${k?"管理 Key":"添加 Key"}</button></td></tr>`+
  (o?`<tr class="exp"><td colspan="6"><div style="display:flex;flex-direction:column;gap:10px">
  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:10px 14px;background:#fff;border:1px solid var(--line2);border-radius:4px"><b style="font-weight:500;color:var(--ink)">工作用</b><span class="mono">sk-****9a3F</span><span class="tag g">连通正常 · 12-17 10:40</span><span style="margin-left:auto;display:flex;gap:16px"><button class="lk">测试</button><button class="lk">替换密钥</button><button class="lk del">删除</button></span></div>
  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto auto;gap:10px;align-items:center"><input class="inp" placeholder="Key 名称，如 个人测试" aria-label="Key 名称"><input class="inp" type="password" placeholder="粘贴密钥原文，保存后只显示掩码" aria-label="密钥"><button class="btn">测试连通</button><button class="btn p">添加</button></div>
  </div></td></tr>`:"");}).join("")}
- </tbody></table></div><p class="hint">只列已适配、cc 框架接得上的厂商，不能自己填接口地址；要接新厂商请联系管理员。</p>`;
+ </tbody></table></div><p class="hint">只列已适配的厂商，不能自己填接口地址；要接新厂商请联系管理员。<span class="chg">12-28 改</span> 「可用框架」按厂商有哪种接口给出：有 Anthropic 接口能用 cc，有 Responses 接口能用 cx；具体型号能不能用，以「我的模型」里按框架测连通的结果为准。</p>`;
 }
 function myModels(){
  return `<div class="bar"><input class="inp" style="width:260px" placeholder="搜索模型" aria-label="搜索模型"><div style="width:180px">${sel("厂商","ph0")}</div><button class="btn p" style="margin-left:auto" data-drawer="1">新增模型</button></div>
- <div class="tw"><table><thead><tr><th>显示名</th><th>厂商 · Key</th><th>实际模型</th><th>平时思考等级</th><th>启用</th><th>操作</th></tr></thead><tbody>
- ${MODELS.map(([id,n,v,m,l,r,def])=>`<tr><td style="color:var(--ink)">${n}${def?' <span class="tag g">默认模型</span>':''}</td><td>${v}</td><td class="mono">${m}</td><td>${l}<div class="hint">可选：${r}</div></td><td><button class="sw" role="switch" aria-label="启用 ${n}" aria-checked="${st.on[id]}" data-sw="${id}"></button></td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk">测试</button>　<button class="lk del">删除</button></td></tr>`).join("")}
- </tbody></table></div><p class="hint">「默认模型」是新会话没选模型时用的模型；「平时思考等级」是每个型号自己的默认等级，可选值按厂商登记（各家不一样），问数时还能临时换。启用的模型会出现在智能问数的模型下拉里。</p>`;
+ <div class="tw"><table><thead><tr><th>显示名</th><th>厂商 · Key</th><th>实际模型</th><th>可用框架<span class="chg">12-28 改</span></th><th>默认框架<span class="chg">12-28 改</span></th><th>平时思考等级</th><th>启用</th><th>操作</th></tr></thead><tbody>
+ ${MODELS.map(([id,n,v,m,l,r,def,egs,bad,de])=>`<tr><td style="color:var(--ink)">${n}${def?' <span class="tag g">默认模型</span>':''}</td><td>${v}</td><td class="mono">${m}</td><td>${egTags(egs)}${Object.entries(bad).map(([e,why])=>`<div class="hint">${EGN[e]}：${why}</div>`).join("")}</td><td>${EGN[de]}${egs.length>1?'<div class="hint">可在问数时切换</div>':''}</td><td>${l}<div class="hint">可选：${r}</div></td><td><button class="sw" role="switch" aria-label="启用 ${n}" aria-checked="${st.on[id]}" data-sw="${id}"></button></td><td style="white-space:nowrap"><button class="lk">编辑</button>　<button class="lk">测试</button>　<button class="lk del">删除</button></td></tr>`).join("")}
+ </tbody></table></div><p class="hint">「默认模型」是新会话没选模型时用的模型；「平时思考等级」是每个型号自己的默认等级，可选值按厂商登记（各家不一样），问数时还能临时换。启用的模型会出现在智能问数的模型下拉里。<span class="chg">12-28 改</span> 「可用框架」是按框架测连通通过的框架，「默认框架」是问数时默认用的框架，两个框架都能用的可以在问数时切换。</p>`;
 }
 function drawer(){
  if(!st.drawer)return "";
- const lv=VT[1][2][0][2];
+ const lv=EFF5;
  return `<div class="mask" data-close="1"><div class="drawer" role="dialog" aria-label="新增模型"><header>新增模型<button class="lk" data-close="1" aria-label="关闭" style="color:var(--sub);font-size:20px">×</button></header>
  <div class="bd">
- <div class="fl"><span><i>*</i>厂商</span>${sel("OpenAI 官方","on")}</div>
- <div class="fl"><span><i>*</i>Key</span>${sel("工作用 · sk-****9a3F")}</div>
- <div class="fl"><span><i>*</i>实际模型</span>${sel("gpt-6.1")}<span class="hint">用这把 Key 拉取到 12 个可用模型；厂商不提供列表时可手填</span></div>
- <div class="fl"><span>显示名</span><input class="inp" value="GPT-6.1 · 我的" aria-label="显示名"></div>
- <div class="fl"><span>平时思考等级</span><div class="seg">${lv.map(([v,n])=>`<button aria-pressed="${v===st.dLv}" data-dlv="${v}">${n}</button>`).join("")}</div><span class="hint">可选值来自管理员登记的「OpenAI 官方 · gpt-6*」规则（关不掉思考）；问数时还能临时换</span></div>
- <div class="okline">${I.ok}连通成功 · 820 ms · 可用于取数过程（cc 框架）</div>
- <p class="hint" style="margin:0">新增模型、换型号或换 Key 都要先测通才能启用；没测通只能存成停用。</p>
+ <div class="fl"><span><i>*</i>厂商</span>${sel("AI 网关","on")}<span class="hint">可用框架：cc、cx</span></div>
+ <div class="fl"><span><i>*</i>Key</span>${sel("公司 · sk-****4c2D")}</div>
+ <div class="fl"><span><i>*</i>实际模型</span>${sel("gpt-6.1-sol")}<span class="hint">用这把 Key 拉取到 86 个可用模型；厂商不提供列表时可手填</span></div>
+ <div class="fl"><span>显示名</span><input class="inp" value="GPT-6.1（网关）" aria-label="显示名"></div>
+ <div class="fl"><span>平时思考等级</span><div class="seg">${lv.map(([v,n])=>`<button aria-pressed="${v===st.dLv}" data-dlv="${v}">${n}</button>`).join("")}</div><span class="hint">可选值来自管理员登记的「AI 网关 · gpt-6*」规则（关不掉思考）；问数时还能临时换</span></div>
+ <div class="fl"><span>按框架测连通<span class="chg">12-28 改</span></span><div class="egl y">${I.ok}cx 框架：连通成功 · 820 ms</div><div class="egl n">${I.info}cc 框架：不可用 · 网关转换后该型号不支持调用工具</div><span class="hint">厂商支持的每个框架各测一次；测通的框架才进「可用框架」</span></div>
+ <div class="fl"><span>默认框架<span class="chg">12-28 改</span></span><div class="seg"><button aria-pressed="true">cx</button><button disabled style="color:var(--ph);cursor:not-allowed" title="cc 框架没测通">cc</button></div><span class="hint">问数时默认用这个框架；只能从测通的框架里选</span></div>
+ <p class="hint" style="margin:0">新增模型、换型号或换 Key 都要先测通才能启用（至少一个框架测通）；没测通只能存成停用。</p>
  </div>
  <div class="ft"><button class="btn" data-close="1">取消</button><button class="btn">测试连通</button><button class="btn p" data-close="1">保存并启用</button></div></div></div>`;
 }
 function my(){
  const t=[["vendors","模型厂商与 Key"],["models","我的模型"]];
- return `<div class="page">${head("我的模型","用自己的 Key 跑取数过程；结论与分析始终由系统模型完成",t,st.myTab,"my")}
+ return `<div class="page">${head("我的模型","用自己的 Key 跑取数过程（cc 或 cx 框架）；结论与分析始终由系统模型完成",t,st.myTab,"my")}
  <div class="alert">${I.info}<span>选了个人模型后，取数过程中的表结构、SQL 与样本数据会发给你选的厂商（外部厂商只给样本，不给全量明细）。Key 只保存在服务器、页面只显示掩码；系统管理员能看到你配置了哪些厂商和模型。</span></div>
  ${st.myTab==="vendors"?myVendors():myModels()}</div>${drawer()}`;
 }
 
 /* ---------- 智能问数 ---------- */
-const MINE=[{id:"m1",n:"GPT-6.1 · 我的",v:"OpenAI 官方",lv:VT[1][2][0][2],d:"medium",def:true},{id:"m2",n:"Sonnet 5.5",v:"Anthropic 官方",lv:VT[2][2][0][2],d:"disabled"},{id:"m4",n:"Kimi K3.1",v:"Kimi 官方",lv:VT[5][2][0][2],d:"enabled"}];
+const MINE=[{id:"m1",n:"GPT-6.3 · 我的",v:"OpenAI 官方",lv:EFF5,d:"low",def:true,eg:["codex"],de:"codex"},{id:"m2",n:"Sonnet 5.6",v:"Anthropic 官方",lv:EFF5,d:"low",eg:["cc"],de:"cc"},{id:"m4",n:"Kimi K3.1",v:"Kimi 官方（Coding 订阅）",lv:LHM,d:"high",eg:["cc","codex"],de:"cc"}];
 const SYS=[["auto","Auto"],["low","Low"],["medium","Medium"],["high","High"]];
 function ask(){
  const mine=MINE.filter(x=>st.on[x.id]);
@@ -332,8 +359,10 @@ function ask(){
  const lvOf=x=>st.lvOf[x.id]||x.d;
  const lvCtl=x=>x.lv.length<2?`<span class="lvfix">${x.lv[0][1]}</span>`:`<button class="lvsel" data-lvfor="${x.id}" aria-expanded="${st.lvFor===x.id}" aria-label="${x.n} 的思考等级">思考 · ${lvName(x.lv,lvOf(x))}${I.down}</button>`+
   (st.lvFor===x.id?`<div class="lvpop"><div class="gt">本轮思考等级</div>${x.lv.map(([v,n])=>`<button class="op" data-lvpick="${x.id}|${v}"><span class="ck">${v===lvOf(x)?I.ok:""}</span>${n}${v===x.d?'<span class="lv">平时</span>':""}</button>`).join("")}</div>`:"");
- const row=x=>`<div class="op row"><button class="pk" data-pick="${x.id}"><span class="ck">${st.picked===x.id?I.ok:""}</span><span>${x.n}<small>${x.v}${x.def?" · 默认":""}</small></span></button>${lvCtl(x)}</div>`;
- const menu=st.menu?`<div class="pop" style="left:0"><div class="gt">系统</div>${SYS.map(([k,l])=>`<button class="op" data-pick="${k}"><span class="ck">${st.picked===k?I.ok:""}</span>${l}</button>`).join("")}<hr><div class="gt">我的模型</div>${mine.length?mine.map(row).join("")+'<a class="mgr" href="#my">管理我的模型 ›</a>':'<a class="mgr" href="#my">添加个人模型 ›</a>'}<div class="hint" style="padding:6px 12px 2px;font-size:12px">选定模型后可在右侧选本轮思考等级；会话中途换模型会新开一个会话</div></div>`:"";
+ const row=x=>`<div class="op row"><button class="pk" data-pick="${x.id}"><span class="ck">${st.picked===x.id?I.ok:""}</span><span>${x.n}<small>${x.v}${x.def?" · 默认":""} · ${x.eg.map(e=>EGN[e]).join(" / ")}</small></span></button>${lvCtl(x)}</div>`;
+ const egOf=x=>st.egOf[x.id]||x.de;
+ const egCtl=m?(m.eg.length>1?`<span class="egs" role="group" aria-label="框架"><span>框架</span>${m.eg.map(e=>`<button data-eg="${e}" aria-pressed="${egOf(m)===e}">${EGN[e]}</button>`).join("")}</span><span class="chg">12-28 改</span>`:`<span class="cp mute" title="这个模型只能用 ${EGN[m.eg[0]]} 框架">${EGN[m.eg[0]]} 框架</span><span class="chg">12-28 改</span>`):"";
+ const menu=st.menu?`<div class="pop" style="left:0"><div class="gt">系统</div>${SYS.map(([k,l])=>`<button class="op" data-pick="${k}"><span class="ck">${st.picked===k?I.ok:""}</span>${l}</button>`).join("")}<hr><div class="gt">我的模型</div>${mine.length?mine.map(row).join("")+'<a class="mgr" href="#my">管理我的模型 ›</a>':'<a class="mgr" href="#my">添加个人模型 ›</a>'}<div class="hint" style="padding:6px 12px 2px;font-size:12px">选定模型后可在右侧选本轮思考等级、在输入框里切换框架；会话中途换模型或框架会新开一个会话</div></div>`:"";
  return `<div class="page ask">
  <div class="hello">你好，示例用户，我是你的数据助手</div>
  <h1>想了解<em>「HiggsDomino-印尼」</em>的哪些数据？</h1>
@@ -342,12 +371,12 @@ function ask(){
  <div class="composer"><div style="position:relative">${menu}</div>
  <div class="box"><input placeholder="请输入你的问题" aria-label="输入问题">
  <div class="tools">
- <button class="cp${m?" on":""}" id="pick" aria-expanded="${st.menu}">${I.cpu}${name}${m?`<small>· 思考 ${lvName(m.lv,level)}</small>`:""}${I.down}</button>
+ <button class="cp${m?" on":""}" id="pick" aria-expanded="${st.menu}">${I.cpu}${name}${m?`<small>· 思考 ${lvName(m.lv,level)}</small>`:""}${I.down}</button>${egCtl}
  <span class="cp">${I.doc.replace('width="20" height="20"','width="16" height="16"')}HiggsDomino-印尼${I.down}</span>
  <span class="cp mute">${I.star}选择技能${I.down}</span>
  <span class="icons">${I.clip}${I.full}<button class="send" aria-label="发送">${I.plane}</button></span>
  </div></div>
- <div class="out">产出：<span class="cp">飞书文档</span><span style="margin-left:auto">${m?`个人模型 · 取数过程：你的 ${m.v} Key 计费　结论与分析：平台系统模型`:"系统档位 · 模型与思考等级由系统决定"}</span></div>
+ <div class="out">产出：<span class="cp">飞书文档</span><span style="margin-left:auto">${m?`个人模型 · 取数过程：${EGN[egOf(m)]} 框架、你的 ${m.v} Key 计费　结论与分析：平台系统模型`:"系统档位 · 框架、模型与思考等级由系统决定"}</span></div>
  </div></div>`;
 }
 
@@ -373,6 +402,8 @@ document.addEventListener("click",e=>{
  else if(d.dlv){st.dLv=d.dlv;}
  else if(t.id==="pick"){st.menu=!st.menu;st.lvFor="";}
  else if(d.lvfor){st.lvFor=st.lvFor===d.lvfor?"":d.lvfor;}
+ else if(d.eg){st.egOf[st.picked]=d.eg;}
+ else if(t.id==="chgtoggle"){const off=document.body.classList.toggle("nochg");t.textContent=off?"显示修改标记":"隐藏修改标记";return;}
  else if(d.lvpick){const [id,v]=d.lvpick.split("|");st.lvOf[id]=v;st.picked=id;st.level=v;st.lvFor="";st.menu=false;}
  else if(d.pick){const m=MINE.find(x=>x.id===d.pick);st.picked=d.pick;st.level=m?(st.lvOf[m.id]||m.d):"";st.lvFor="";st.menu=false;}
  else return;
